@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="FPBA1 — Chat abierto. Conversa en salas públicas.">
+  <title>FPBA1 — Chat abierto</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">F</span><span>FPBA1<small>CHAT ABIERTO</small></span></a>
+      <div class="side-label">SALAS PÚBLICAS</div>
+      <nav id="room-list" class="room-list" aria-label="Salas">
+        <button class="room active" data-room="General"><span>💬</span> General <i></i></button>
+        <button class="room" data-room="Música"><span>🎵</span> Música</button>
+        <button class="room" data-room="Juegos"><span>🎮</span> Juegos</button>
+        <button class="room" data-room="Estudios"><span>📚</span> Estudios</button>
+        <button class="room" data-room="Random"><span>✨</span> Random</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="online-dot"></div><span id="connection-label">Preparando conexión</span>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">ESTÁS EN</div><h1 id="room-title"># General</h1></div>
+        <div class="top-actions"><button class="icon-btn" id="theme-toggle" aria-label="Cambiar tema" title="Cambiar tema">☾</button><div class="user-chip"><span class="avatar">T</span><span id="user-label">Invitado</span></div></div>
+      </header>
+      <section class="welcome"><div><div class="welcome-kicker">BIENVENIDO A FPBA1</div><h2>Un lugar para <span>conectar.</span></h2><p>Comparte ideas, conoce gente y únete a la conversación.</p></div><div class="welcome-orb">✦</div></section>
+      <section class="chat-panel">
+        <div class="chat-heading"><div><strong>Conversación</strong><small id="room-description">Mensajes de la sala General</small></div><span class="live-pill"><i></i> EN DIRECTO</span></div>
+        <div id="messages" class="messages" aria-live="polite"><div class="empty-state"><div>💬</div><strong>¡Empieza la conversación!</strong><p>Escribe el primer mensaje de esta sala.</p></div></div>
+        <form id="message-form" class="composer">
+          <label class="sr-only" for="message-input">Tu mensaje</label>
+          <input id="message-input" maxlength="1500" autocomplete="off" placeholder="Escribe un mensaje..." required>
+          <button type="submit" id="send-button">Enviar <span>↗</span></button>
+        </form>
+        <div class="composer-note">Sé amable y respeta a los demás. Máximo 1.500 caracteres.</div>
+      </section>
+      <footer>FPBA1 <span>·</span> Chat abierto <span>·</span> Hecho para conversar</footer>
+    </main>
+  </div>
+  <dialog id="name-dialog" class="name-dialog"><form method="dialog" id="name-form"><div class="dialog-mark">F</div><h2>¡Hola! 👋</h2><p>¿Cómo quieres aparecer en el chat?</p><input id="name-input" maxlength="24" placeholder="Tu nombre" required><button class="primary" type="submit">Entrar al chat</button></form></dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
